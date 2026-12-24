@@ -1,0 +1,34 @@
+# Local configuration, credentials and application data
+.env
+.env.*
+config.yaml
+server_config.json
+data/
+*.session
+*.session-*
+*.sqlite
+*.sqlite3
+*.db
+*.db-*
+*.pem
+*.pfx
+*.keystore
+*.jks
+
+# Python, Android and packaging output
+__pycache__/
+.pytest_cache/
+.venv/
+.build-venv/
+.android-build-venv/
+.buildozer/
+bin/
+dist/
+dist_android/
+release-build/
+/build/*
+!/build/windows/
+/build/windows/quick_vendor/
+/tools/ffmpeg.exe
+/tools/ffprobe.exe
+/native/android/arm64-v8a/*.so

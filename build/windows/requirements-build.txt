@@ -1,0 +1,42 @@
+# NØXIS v0.8.0 Windows x64 build/runtime dependencies.
+# Build with CPython 3.12 x64. Keep this file Windows-only; Android has its own set.
+
+PyInstaller>=6.12,<7
+requests>=2.31,<3
+
+PyYAML>=6.0,<7
+Telethon>=1.40,<2
+cryptg>=0.5,<1
+cryptography>=46,<51
+Pillow>=11,<13
+qrcode[pil]>=8,<9
+PySocks>=1.7.1,<2
+python-socks>=2.6,<3
+tqdm>=4.67,<5
+colorama>=0.4.6,<1
+pyaes>=1.6.1,<2
+rsa>=4.9,<5
+pyasn1>=0.6,<1
+zstandard>=0.23,<1
+psutil>=6,<8
+
+# Telegram Desktop tdata import/export.
+opentele2
+TgCrypto-pyrofork>=1.2.7,<2
+selectolax>=0.3,<1
+
+# Windows desktop shell uses installed Edge/Chrome in --app mode.
+# pywebview/pythonnet are deliberately NOT bundled: the embedded WinForms/WebView2
+# host was the source of frozen EXE "Not Responding" states.
+
+# Google Drive optional export support is included in the portable EXE.
+google-api-python-client>=2.150,<3
+google-auth>=2.35,<3
+google-auth-httplib2>=0.2,<1
+google-auth-oauthlib>=1.2,<2
+
+# Local AI document ingestion.
+pypdf>=5,<7
+
+# YouTube extractor and challenge scripts
+yt-dlp[default]==2026.10.26

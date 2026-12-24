@@ -1,0 +1,118 @@
+# NØXIS configuration example.
+# Normally created by the first-run wizard; copy to config.yaml only for manual deployment.
+
+api_id: 0
+api_hash: ""
+bot_token: ""
+channel_id: ""
+
+# Same bot_token can upload exports to the channel and run the interactive /menu control bot.
+# Restrict bot administration to trusted Telegram user IDs.
+bot_control_enabled: false
+bot_admin_ids: ""
+
+# Web GUI / LAN login. If empty, CLI can generate/show a random PIN at startup.
+# Пароль/PIN локального web-сервера. Если пусто, при первом запуске откроется мастер создания пароля.
+lan_pin: ""
+
+# Export and monitor throughput profile: safe, balanced, fast, max.
+traffic_profile: balanced
+concurrency: 5
+download_batch_size: 12
+download_parallel: 4
+# Large-file striped Telegram downloader (desktop/server).
+turbo_download_enabled: true
+turbo_media_threshold_mb: 8
+turbo_media_streams: 6
+turbo_stream_budget: 16
+monitor_limit_per_target: 300
+monitor_delay_sec: 8
+tg_chunk_size: 1048576
+request_retries: 5
+connection_retries: 6
+flood_sleep_threshold: 60
+
+# Default compression settings for protected files and archives.
+# mode: none, auto, fast, optimal, max
+zerotrace_compression_mode: auto
+zerotrace_compression_level: 3
+zerotrace_metadata_mode: encrypt
+export_meta_enabled: false
+incremental_encrypt_enabled: false
+incremental_meta_enabled: false
+export_meta_fields: exported_at,exported_target,export_session,telegram_queued_at,file_name,file_path
+crypto_workers: 4
+crypto_chunk_kb: 1024
+
+# Optional paths/storage.
+storage_root: ""
+export_root: ""
+export_auto_upload: false
+# Problem media is retried a finite number of times. Network outages do not consume this counter.
+media_retry_limit: 3
+media_retry_base_sec: 3
+# Telegram connectivity polling interval while an export/download is paused for network recovery.
+network_wait_interval_sec: 5
+active_session: ""
+
+# Bot used by NØXIS Messenger and application updates.
+noxis_bridge_bot_username: "@NoxisBot"
+noxis_vk_group_id: 0
+
+# Live Messenger / notifications / Telegram entity resolution.
+# ID/cache is authoritative; username network resolve is only an explicit or opt-in fallback.
+telegram_id_first: true
+telegram_username_network_fallback: false
+# ResolveUsername anti-flood governor: cache_only, conservative, balanced, aggressive, max.
+telegram_username_resolve_mode: balanced
+telegram_username_resolve_per_minute: 20
+telegram_username_resolve_burst: 4
+messenger_notifications: true
+task_notifications: true
+ztmsg_auto_decrypt: true
+
+# Telegram proxy. Applies to Messenger, Export, Monitor, Downloader and Scanner.
+# proxy_mode: none, socks5, socks4, http, mtproxy
+proxy_enabled: false
+proxy_mode: none
+proxy_host: ""
+proxy_port: 0
+proxy_username: ""
+proxy_password: ""
+proxy_rdns: true
+proxy_secret: ""
+
+# NØXIS LAN Chat
+noxis_lan_display_name: ""
+noxis_lan_port: 38271
+noxis_lan_discovery_port: 38272
+
+# Logs. Service logs are stored in SQLite tg_service_log and shown in Web GUI.
+log_level: info
+log_retention_days: 30
+
+# NØXIS shared encryption key.
+# On first start NØXIS can generate it automatically. Keep both fields equal;
+# Internal aliases are synchronized automatically by NØXIS.
+encryption_key: ""
+zerotrace_message_key: ""
+
+# NØXIS UI / remote AI connection. NØXIS never starts or manages a local inference runtime.
+noxis_theme: cosmic-dark
+# Direct NØXIS Server base URL used for all application updates from v0.6.7 onward.
+# Example: http://192.168.1.10:8787 or https://noxis.example.com
+ai_provider_mode: auto
+ai_endpoint_url: ""
+ai_endpoint_model: ""
+ai_api_token: ""
+ai_lmstudio_url: "http://127.0.0.1:1234/v1"
+ai_ollama_url: "http://127.0.0.1:11434/v1"
+ai_context_size: 4096
+ai_server_enabled: false
+ai_server_name: "NØXIS AI"
+ai_max_clients: 1
+ai_system_prompt: "Ты ассистент NØXIS. Отвечай по существу и учитывай приложенные файлы."
+ai_temperature: 0.7
+ai_max_tokens: 2048
+# Dedicated LAN-only inference endpoint used by other NØXIS devices.
+ai_lan_port: 38092

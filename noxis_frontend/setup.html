@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#05050b">
+  <title>NØXIS · Setup</title>
+  <link rel="icon" href="/noxis-icon.png">
+  <link rel="stylesheet" href="/noxis-static/styles.css">
+<link rel="stylesheet" href="/noxis-static/setup_help.css?v=0114"></head>
+<body class="setup-page">
+  <div class="cosmos"></div><div class="aurora"></div><div id="spaceFx" class="space-fx setup-space" aria-hidden="true"></div>
+  <main class="setup-shell">
+    <section class="setup-card glass-enter">
+      <header class="setup-head">
+        <div class="setup-brand"><img src="/noxis-icon.png" alt=""><div><span>NØXIS</span><small>INITIAL CONFIGURATION</small></div></div>
+        <div class="setup-progress"><i class="active"></i><i></i><i></i><i></i><i></i><i></i></div>
+      </header>
+      <form id="setupForm" method="post" action="/setup" autocomplete="off">
+        <input type="hidden" name="csrf" value="{{CSRF}}">
+        <input type="hidden" name="reinitialize" id="setupReinitialize" value="{{REINITIALIZE}}">
+        <input type="hidden" id="setupInitial" value="{{SETUP_INITIAL}}">
+        <input type="hidden" name="key_mode" id="keyMode" value="auto">
+        <input type="hidden" name="device_class" id="deviceClass" value="desktop">
+        <input type="hidden" name="android_background_prompt" id="androidBackgroundPrompt" value="0">
+        <input type="hidden" name="biometric_enabled" id="biometricEnabled" value="0">
+
+        <div class="setup-step active" data-step="0">
+          <div class="setup-visual"><div class="setup-orbit"><img src="/noxis-icon.png" alt="NØXIS"><b></b><b></b><b></b></div></div>
+          <div class="eyebrow">ДОБРО ПОЖАЛОВАТЬ</div>
+          <h1>Настроим NØXIS</h1>
+          <p>Несколько основных параметров — и рабочее пространство будет готово. Все значения можно изменить позже.</p>
+          <div class="setup-feature-grid"><div><span>◉</span><b>Telegram</b><small>Сессии, экспорт и анализ</small></div><div><span>◆</span><b>Шифрование</b><small>Единый ключ для инструментов</small></div><div><span>✦</span><b>Локальная работа</b><small>Данные остаются на устройстве</small></div></div>
+          <section class="setup-transfer" aria-label="Перенос из другого устройства">
+            <div class="eyebrow">ALREADY HAVE NOXIS?</div>
+            <h2>Перенести данные с другого устройства</h2>
+            <p>Если у вас есть зашифрованный архив <b>.noxispack</b>, можно сразу восстановить переписки, OSINT, контакты, статистику, сессии и настройки. Скачанное медиа не требуется.</p>
+            <div class="setup-transfer-row">
+              <label class="setup-transfer-file btn secondary">Выбрать архив <input type="file" id="setupTransferFile" accept=".noxispack,application/octet-stream" hidden></label>
+              <label class="setup-transfer-pin">PIN архива <input type="text" class="input mono" id="setupTransferPin" placeholder="6 символов" maxlength="6" autocomplete="off" spellcheck="false"></label>
+              <button type="button" class="btn" id="setupTransferImport">Перенести</button>
+            </div>
+            <div class="setup-transfer-status" id="setupTransferStatus" role="status" aria-live="polite">После проверки архива необходимо полностью завершить NØXIS и открыть заново. Обычный мастер настройки проходить не потребуется.</div>
+          </section>
+        </div>
+
+        <div class="setup-step" data-step="1">
+          <div class="eyebrow">01 · ДОСТУП</div><h1>Защитите интерфейс</h1><p id="setupPinHint">PIN используется только для локального входа в NØXIS.</p>
+          <div class="setup-fields two"><label><span>PIN / пароль</span><input class="input" id="setupPin" name="pin" type="password" minlength="4" placeholder="Минимум 4 символа"></label><label><span>Повторите</span><input class="input" id="setupPin2" name="pin2" type="password" minlength="4" placeholder="Ещё раз"></label></div>
+          <div id="setupAccessHelp"></div><div class="setup-note"><span>◈</span><div><b>Локальная защита</b><small>PIN не отправляется во внешние сервисы и остаётся резервным способом входа.</small></div></div>
+          <label id="androidBiometricOption" class="setup-toggle" hidden><input type="checkbox" id="androidBiometricCheck"><span></span><div><b>Вход по биометрии</b><small>Android 9+: отпечаток/лицо становятся основным быстрым входом, PIN остаётся резервным.</small></div></label>
+        </div>
+
+        <div class="setup-step" data-step="2">
+          <div class="eyebrow">02 · TELEGRAM</div><h1>Подключение Telegram</h1><p>Укажите API ID и API hash приложения. Если Telegram пока не нужен, этот шаг можно оставить пустым.</p>
+          <div id="setupConnectionHelp"></div><div class="setup-fields two"><label><span>API ID</span><input class="input" id="setupApiId" name="api_id" inputmode="numeric" placeholder="12345678"></label><label><span>API hash</span><input class="input mono" id="setupApiHash" name="api_hash" maxlength="32" placeholder="32 hex-символа"></label></div>
+          <label class="setup-wide-field"><span>Бот NØXIS</span><input class="input" id="setupBridgeBot" name="noxis_bridge_bot_username" autocomplete="off" placeholder="@NoxisBot"></label>
+          <div class="setup-note"><span>◎</span><div><b>Один бот для NØXIS</b><small>Он будет использоваться Messenger и обновлениями. Вход в Telegram выполняется отдельно после настройки.</small></div></div>
+        </div>
+
+        <div class="setup-step" data-step="3">
+          <div class="eyebrow">03 · КЛЮЧ</div><h1>Ключ шифрования</h1><p>Один ключ используется всеми встроенными инструментами шифрования. По умолчанию NØXIS создаст криптографически случайный ключ автоматически.</p>
+          <div class="setup-choice-grid">
+            <button type="button" class="setup-choice selected" data-keymode="auto"><span>✦</span><b>Создать автоматически</b><small>Рекомендуется. 256-битный ключ будет создан локально.</small></button>
+            <button type="button" class="setup-choice" data-keymode="custom"><span>◇</span><b>Использовать свой</b><small>Для переноса уже существующего ключа.</small></button>
+          </div>
+          <label id="customKeyWrap" class="setup-custom-key" hidden><span>Ваш ключ</span><input class="input mono" id="customKey" name="custom_key" maxlength="64" placeholder="64 hex-символа"></label>
+          <div class="setup-note warning"><span>!</span><div><b>Сохраните резервную копию ключа</b><small>Без ключа зашифрованные данные восстановить невозможно. После входа его можно экспортировать вместе с настройками.</small></div></div>
+        </div>
+
+        <div class="setup-step" data-step="4">
+          <div class="eyebrow">04 · ПРОИЗВОДИТЕЛЬНОСТЬ</div><h1>Выберите профиль</h1><p>NØXIS подстроит параллельность экспорта и шифрования. Точные значения можно изменить вручную.</p>
+          <div class="profile-grid">
+            <label><input type="radio" name="traffic_profile" value="safe"><span><b>SAFE</b><small>Минимум нагрузки</small></span></label>
+            <label><input type="radio" name="traffic_profile" value="balanced" checked><span><b>BALANCED</b><small>Оптимально для большинства</small></span></label>
+            <label><input type="radio" name="traffic_profile" value="fast"><span><b>FAST</b><small>Больше параллельных задач</small></span></label>
+            <label><input type="radio" name="traffic_profile" value="max"><span><b>MAX</b><small>Максимальная производительность</small></span></label>
+          </div>
+          <div class="setup-fields three"><label><span>Экспорт · потоки</span><input class="input" id="setupConcurrency" name="concurrency" type="number" min="1" max="32" value="5"></label><label><span>Crypto · потоки</span><input class="input" id="setupWorkers" name="crypto_workers" type="number" min="1" max="32" value="4"></label><label><span>Chunk, KB</span><input class="input" name="crypto_chunk_kb" type="number" min="128" max="262144" value="1024"></label></div>
+          <label class="setup-wide-field"><span>Большое хранилище · необязательно</span><input class="input" name="storage_root" placeholder="Оставьте пустым для внутреннего хранилища"></label>
+        </div>
+
+        <div class="setup-step" data-step="5">
+          <div class="setup-visual small"><div class="setup-ready-pulse">✓</div></div>
+          <div class="eyebrow">ГОТОВО</div><h1>Можно запускать</h1><p>Проверьте сводку. После сохранения откроется главная страница с обзором возможностей NOXIS.</p>
+          <div id="setupSummary" class="setup-summary"></div>
+          <label class="setup-toggle"><input type="checkbox" name="noxis_quick_background" id="quickBackground" value="1" checked><span></span><div><b>Быстрый запуск NOXIS в фоне</b><small>Открытие файлов через готовое ядро. В Windows — автозапуск без окна. Можно отключить в настройках.</small></div></label>
+          <label id="androidBgOption" class="setup-toggle" hidden><input type="checkbox" id="androidBgCheck" checked><span></span><div><b>Усиленная фоновая работа Android</b><small>NØXIS предложит разрешить работу без ограничений батареи.</small></div></label>
+          <div class="setup-error">{{MESSAGE}}</div>
+        </div>
+
+        <footer class="setup-actions"><button type="button" id="setupBack" class="btn secondary" hidden>Назад</button><div></div><button type="button" id="setupNext" class="btn">Продолжить <span>→</span></button><button type="submit" id="setupFinish" class="btn" hidden>Завершить настройку <span>✓</span></button></footer>
+      </form>
+    </section>
+  </main>
+  <script src="/noxis-static/setup_help.js?v=0114"></script><script src="/noxis-static/setup.js"></script>
+</body></html>

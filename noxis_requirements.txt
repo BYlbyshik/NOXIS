@@ -1,0 +1,26 @@
+pyyaml
+telethon
+cryptg>=0.5,<1
+cryptography
+pillow
+qrcode[pil]
+pysocks
+python-socks
+tqdm
+colorama
+pyaes
+rsa
+pyasn1
+zstandard
+psutil
+opentele2
+tgcrypto
+# Desktop embedded window (optional; browser fallback works without it):
+pywebview
+plyer
+
+# v0.8 multi-transport runtime
+requests>=2.31,<3
+
+# YouTube extractor and challenge scripts
+yt-dlp[default]==2026.10.26
