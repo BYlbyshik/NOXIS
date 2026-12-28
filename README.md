@@ -51,4 +51,4 @@ On first launch, the server prompts for a Telegram bot token, a data directory, 
 
 **[Download for Windows](https://github.com/BYlbyshik/Bulba-Launcher/releases/latest/download/Bulba-Launcher.exe) · [Download for Android](https://github.com/BYlbyshik/Bulba-Launcher/releases/latest/download/Bulba-Launcher.apk)**
 
-Browse, install and update other BYlbyshik apps from one catalog. Download NOXIS directly from [its releases](https://github.com/BYlbyshik/NOXIS/releases).
+Bulba Launcher offers the official NOXIS installer on Windows and the ARM64 test APK on Android. For the Windows and Linux server packages, use [GitHub Releases](https://github.com/BYlbyshik/NOXIS/releases). Direct client downloads are also available there.
