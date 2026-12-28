@@ -30,6 +30,8 @@ Packages and SHA-256 checksums are listed under [Releases](https://github.com/BY
 - Transfer files and supported application data from Android to Windows over Wi-Fi or USB.
 - Check **Updates** in the client and open the corresponding GitHub release to install it.
 
+For a walkthrough of the Windows and Android file tools, see the [quick start guide](QUICK_START.md). The [integration guide](INTEGRATION.md) covers File Explorer, Android sharing, and containers embedded in images and videos.
+
 ## Repository layout
 
 | Directory | Contents |
@@ -42,3 +44,11 @@ Packages and SHA-256 checksums are listed under [Releases](https://github.com/BY
 | `installer/windows/` | Windows installer source |
 
 On first launch, the server prompts for a Telegram bot token, a data directory, and an optional Cloud channel. See the [server guide](server_linux/README_SERVER.md) for the ZIP, tarball, and source launch instructions.
+
+---
+
+## 🥔 [Bulba Launcher](https://github.com/BYlbyshik/Bulba-Launcher)
+
+**[Download for Windows](https://github.com/BYlbyshik/Bulba-Launcher/releases/latest/download/Bulba-Launcher.exe) · [Download for Android](https://github.com/BYlbyshik/Bulba-Launcher/releases/latest/download/Bulba-Launcher.apk)**
+
+Browse, install and update other BYlbyshik apps from one catalog. Download NOXIS directly from [its releases](https://github.com/BYlbyshik/NOXIS/releases).

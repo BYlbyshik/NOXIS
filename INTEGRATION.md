@@ -1,31 +1,58 @@
-# Интеграция NOXIS 0.8.3 (20261031.7)
+# NOXIS integration guide
 
-Windows: отдельное подменю «NOXIS» для файлов и папок. Команды: зашифровать, открыть контейнер/скрытые блоки, создать скрытый контейнер, подготовить вложение в Messenger. В Windows 11 подменю может находиться в «Показать дополнительные параметры». Старые программы ZeroTrace сохраняют собственную регистрацию.
+Version 0.8.3 · Build 20261031.7
 
-Android: «Поделиться → NOXIS» открывает параметры шифрования; «Открыть с помощью → NOXIS» открывает контейнер или поддерживаемый файл-носитель. Изменённый носитель сохраняется через системный диалог. Оригинал, полученный от стороннего приложения, не удаляется.
+## Open NOXIS from another app
 
-## Скрытый контейнер
+**Windows.** Right-click a file or folder in File Explorer and open the **NOXIS** submenu. You can encrypt items, open a container or embedded data, create a hidden container, or prepare a Messenger attachment. On Windows 11, you may need to select **Show more options** first. Older ZeroTrace applications keep their own menu registrations.
 
-1. Выберите один PNG, JPEG, GIF, BMP или MP4/MOV/M4V в разделе «Интеграция» либо используйте ПКМ → NOXIS → Создать скрытый контейнер.
-2. Выберите основной ключ, сжатие и необязательный дополнительный пароль. По умолчанию создаётся копия носителя; замена исходного файла требует отдельного подтверждения.
-3. Откройте готовый контейнер. Добавляйте файлы кнопкой, выбором папки или перетаскиванием в область проводника. Для выбранных файлов и папок можно назначить дополнительные пароли.
-4. Для повторного открытия используйте ПКМ → NOXIS → Открыть в NOXIS / скрытые блоки. Файл продолжает открываться обычным просмотрщиком как изображение или видео.
-5. На Android после добавления или удаления файлов сохраните обновлённый носитель кнопкой «Сохранить».
+**Android.** Choose **Share → NOXIS** to set encryption options. Choose **Open with → NOXIS** to open a container or a supported image or video file. Android prompts you to save a modified file through its system picker. NOXIS leaves the original from the other app in place.
 
-Расширение и видимое содержимое сохраняются; размер и время изменения файла меняются. PNG хранит архив в частном вспомогательном блоке с CRC, MP4/MOV — в free-атоме без изменения медиадорожек. JPEG/GIF/BMP сохраняют исходный поток байтов и содержат зашифрованный архив после него. Неподдерживаемые форматы, включая обычные текстовые файлы, не изменяются. Пересохранение, конвертация или отправка изображения с оптимизацией может удалить скрытый контейнер; передавайте носитель как файл. Скрытый блок можно обнаружить анализом структуры; его содержимое защищено ключами.
+## Create a hidden container
 
-Внутри носителя используется тот же двоичный формат NOXIS6, что и в .noxis/.noxisc. Имена и индекс зашифрованы. Временная рабочая копия вложенного архива остаётся зашифрованной и удаляется после операции. Запись проверяется и публикуется атомарно; при неверном пароле, ошибке диска или внешнем изменении прежний носитель сохраняется.
+A hidden container stores an encrypted archive inside an image or video. This guide calls that image or video the *carrier*.
 
-## Ключи и совместимость
+1. Under **Integration** (`Интеграция`), select one PNG, JPEG, GIF, BMP, MP4, MOV, or M4V file. In Windows, you can also right-click the file and choose **NOXIS → Create hidden container** (`Создать скрытый контейнер`).
+2. Select the primary key and compression settings. You can add a password. NOXIS creates a copy by default and asks for separate confirmation before replacing the original.
+3. Open the new container. Use the add button, select a folder, or drag items into the file browser. You can assign additional passwords to individual files or folders.
+4. To reopen the archive in Windows, right-click the carrier and choose **NOXIS → Open in NOXIS / hidden blocks** (`Открыть в NOXIS / скрытые блоки`). Your regular viewer can still display the image or play the video.
+5. On Android, tap **Save** (`Сохранить`) after adding or removing files to write the changes to the carrier.
 
-.noxis — один файл, .noxisc — контейнер файлов и папок. Старые .zerotrace читаются прежним движком. Преобразование создаёт новый файл, сохраняя исходный.
+### What changes in the carrier
 
-Основной ключ — ключ из настроек или другой ключ из 64 шестнадцатеричных символов. Дополнительные пароли защищают содержимое выбранных файлов и папок вместе с основным ключом; имена доступны после ввода основного ключа. Утрата нужных ключей и паролей не позволяет восстановить содержимое.
+The file keeps its extension and visible content. Its size and modification time change.
 
-NOXIS6 использует блоки до 1 МиБ с ChaCha20-Poly1305, случайные ключи файлов, зашифрованный индекс и scrypt для дополнительных паролей. Сжатие выполняется до шифрования. Независимый аудит формата пока не проводился.
+| Format | Where NOXIS stores the archive |
+| --- | --- |
+| PNG | In a private ancillary chunk with a CRC. |
+| MP4 and MOV | In a `free` atom. The media tracks stay intact. |
+| JPEG, GIF, and BMP | After the original byte stream, which stays intact. |
 
-Извлечение проверяет целостность и пути и не перезаписывает существующие результаты. Ссылки и точки соединения не поддерживаются. Удаление оригиналов в Windows выполняется только после подтверждения и полной проверки; изменившиеся файлы сохраняются. Автоматическое открытие ограничено обычными документами и медиа. Команда Messenger подготавливает вложение; контакт и отправку выбирает пользователь.
+NOXIS leaves unsupported file types, including plain text, unchanged. **Send the carrier as a file.** Saving it again, converting it, or sending it through an image optimizer may remove the container. A structural inspection can reveal the embedded archive. Its keys protect the contents.
 
-## Проверки
+The embedded archive uses the same NOXIS6 binary format as `.noxis` and `.noxisc`. Names and the index are encrypted. The temporary working copy of the archive stays encrypted until NOXIS removes it at the end of the operation. NOXIS verifies each write before an atomic replacement. A wrong password, disk error, or outside change leaves the previous carrier intact.
 
-320 тестов Windows, один платформенный тест пропущен; preflight; HTTP авторизация, CSRF и скрытый контейнер; тестовый браузер 1400/390 px; совпадение пикселей PNG/JPEG/GIF/BMP; совпадение дорожек MP4; Linux с запретом жёстких ссылок; ошибки паролей, повреждений и атомарной замены; регистрация меню и сохранение чужих ключей реестра.
+## Keys and compatibility
+
+| Extension | Contents |
+| --- | --- |
+| `.noxis` | One file |
+| `.noxisc` | A collection of files and folders |
+| `.zerotrace` | A legacy file read by the older engine. Conversion creates a new file and keeps the original. |
+
+Use the key from Settings or supply another key of 64 hexadecimal characters. The primary key reveals the item names. Files and folders with extra password protection also require those passwords to access their contents. Keep the keys and passwords you need. NOXIS cannot recover the contents without them.
+
+NOXIS6 compresses data before encryption. It uses ChaCha20-Poly1305 for blocks up to 1 MiB, random per-file keys, an encrypted index, and scrypt for additional passwords. The format has not undergone an independent audit.
+
+## Extract or share items
+
+- Extraction checks integrity and destination paths. NOXIS skips existing output files and does not support links or junctions.
+- On Windows, removing originals requires confirmation and full verification. Files that changed during the operation stay in place.
+- Automatic opening is limited to common documents and media.
+- The Messenger command prepares an attachment. You choose the recipient and decide when to send it.
+
+## Verification for this build
+
+The Windows test run covered 320 tests with one platform-specific skip. Other checks included preflight, HTTP authentication, CSRF handling, hidden containers, and browser layouts at 1,400 and 390 pixels.
+
+Media checks compared decoded pixels for PNG, JPEG, GIF, and BMP files and compared MP4 tracks. The test suite also covered Linux environments with hard links disabled, incorrect passwords, corrupted files, failed atomic replacements, and Windows menu registration that preserves unrelated registry keys.

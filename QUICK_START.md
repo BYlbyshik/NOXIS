@@ -1,41 +1,82 @@
-# NOXIS 0.8.8 · 20261101.5
+# NOXIS file tools
 
-В Windows команда «Создать → Контейнер NOXIS» открывает отдельное файловое окно. Имя, общий или другой 256-битный ключ и необязательный дополнительный пароль выбираются до создания файла. Запись выполняется после проверки, существующий файл не заменяется.
+Version 0.8.8 · Build 20261101.5
 
-Контекстные команды файлов и папок, ассоциации .noxis/.noxisc и ShellNew используют NOXIS.Quick.exe рядом с основным EXE. Это небольшой нативный обработчик .NET Framework 4.8: он не распаковывает Python, Qt и FFmpeg. Криптография выполняется существующим локальным ядром, доступ защищён прежним PIN и CSRF. Пути передаются только через локальные запросы в закрытой папке приложения. Канал повторных вызовов доступен только текущему пользователю.
+## Create your first container on Windows
 
-Файловый интерфейс /quick загружает только собственные небольшие стили и explorer.js в Windows либо mobile_actions.js в Android. Messenger и остальные страницы загружаются при открытии основного NOXIS. Основное и файловое окна Windows размещены в собственном EXE с установленным WebView2 Evergreen. При отсутствии WebView2 окно показывает понятную ошибку установки; внутренние страницы не перенаправляются во внешний браузер. SDK 1.0.4314.35 и лицензия сохранены в build/windows/quick_vendor; .NET/Python-обёртки друг от друга не зависят. build/windows/build_quick.ps1 собирает обработчик и копирует его библиотеки рядом с NOXIS.exe. Распространять необходимо всю папку dist.
+1. In File Explorer, right-click and choose **New → NOXIS Container** (`Создать → Контейнер NOXIS`). A separate file window opens.
+2. Choose a name and use your default key or another 256-bit key. Add an extra password if needed. NOXIS checks the settings before writing the file and keeps any existing file with the same name.
+3. Drag files or folders into the window, or use the file picker. NOXIS preserves the folder structure, including empty directories.
+4. Save the container. To copy files out again, select them, choose **Extract** (`Извлечь`), and pick a destination folder. NOXIS preserves the directory structure and leaves existing files untouched.
 
-«Быстрый запуск в фоне» включён по умолчанию в первоначальной инициализации и общих настройках. Windows регистрирует только пользовательский Run/NOXIS Quick, запускающий обработчик и ядро без окна. Отключение удаляет эту запись; работающие задачи не прерываются. Повторный запуск основного приложения использует уже работающее ядро.
+You can also open the protection section in the main window. Choose **Text** (`Текст`) for text or **Files** (`Файлы`) for the file browser. The empty browser lets you create a container, embed one in an image or video, open an archive, or encrypt files and folders. See the [integration guide](INTEGRATION.md) for supported formats and additional passwords.
 
-В Android SEND/VIEW обслуживает отдельная NoxisQuickActivity без PythonActivity. Она использует текущую службу и общие cookies. Если ядро ещё не запущено, проверяет версию распакованных ресурсов p4a и запускает существующую службу. Выбор файлов и сохранение используют системный Storage Access Framework, дополнительных разрешений на хранилище нет. Отключение фонового удержания освобождает CPU/Wi-Fi locks; общая служба сообщений и начатые задачи продолжают работать. Постоянное уведомление Android требуется для уже существующей foreground-службы.
+### Navigate the file browser
 
-Первый холодный запуск ядра требует времени. Ускорены повторные обращения, а при включённом автозапуске Windows ядро готовится при входе в систему. Формат NOXIS6 и совместимость со старыми контейнерами не изменены.
+The sidebar groups actions for the current container at the top and actions for other files below. The center pane lists names, types, sizes, and protection settings. You can search, sort, switch between icons and a table, and select multiple items. Key and compression settings open in separate dialogs.
 
+- Double-click a protected file in the list to open or extract it. Open an image or video carrier to browse the hidden container.
+- Create folders inside a container, including empty ones.
+- Right-click a row or use the selection bar at the bottom to extract, delete, add passwords, or remove passwords for several items at once. The bar appears without shifting the rows under your pointer.
+- Open a legacy archive to read it or convert it while keeping the original.
 
-Проводник 0.8.6 показывает функции в боковой панели, файлы — по центру (имя, тип, размер, защита). Доступны папки, поиск, сортировка, таблица и значки, выбор нескольких элементов, контекстные команды, отдельные пароли, добавление и сохранение. Ключ и сжатие вынесены в диалоги. Одиночный защищённый файл показывается в списке; двойной щелчок открывает или извлекает его. Носитель показывает содержимое скрытого контейнера. Старый формат можно читать и преобразовывать с сохранением оригинала. Файловое окно загружает собственные небольшие стили.
+### Move files between NOXIS and File Explorer
 
-Исправлен вход в Windows WebView2: HTTP 400/403 от формы PIN не считаются сетевым сбоем. Страница с ошибкой и повторным вводом остаётся видимой; при устаревшем CSRF сохраняется возврат в проводник. Проверка воспроизводит неверный PIN и последующий успешный вход в том же нативном классе окна.
+Windows sends files and folders selected in native dialogs directly to the local engine, avoiding an extra HTTP copy. You can also drag a selection into an open container.
 
-Переход в Messenger сохраняет выбранный файл при запросе PIN. Android принимает только известный маршрут integration с идентификатором запроса и необязательным флагом send=1. Внешние адреса в возврате после входа запрещены.
+To drag files out, NOXIS first decrypts and verifies them in the application's temporary directory. It then gives File Explorer a standard OLE file list with a copy action. If preparation needs a password or takes longer than you hold the mouse button, wait for the ready message and drag again. The next drag reuses the prepared files. Changing the container clears that result. For large files, you can extract directly to a folder instead.
 
+## Work with files on Android
 
-В Windows раздел защиты содержит «Текст» и «Файлы». «Файлы» открывает пустой проводник: можно создать контейнер, скрытый носитель, открыть существующий архив или зашифровать файлы/папки. Действия текущего контейнера расположены сверху слева, работа с другими файлами — ниже. Папки создаются внутри контейнера, в том числе пустые. Контекстное меню строки и нижняя панель выделения позволяют извлекать, удалять и устанавливать/снимать дополнительные пароли сразу для нескольких элементов. Появление панели не сдвигает строки при двойном щелчке.
+The compact file screen offers encryption, opening files, creating containers, and embedding a container in a carrier. Once a container is open, you can browse, search, select, add, verify, assign extra passwords, save, and extract items. The version and build number appear at the bottom.
 
-Windows выбирает исходные файлы/папки через нативные диалоги и передаёт их локальному ядру без дополнительной HTTP-копии. Перетаскивание папок внутрь сохраняет вложенность и пустые каталоги. «Извлечь» открывает обычный выбор папки; результат копируется с сохранением структуры, существующие файлы не перезаписываются. В Android папка назначения выбирается через системный SAF без общего разрешения на хранилище.
+Use Android's system picker to select files and choose where to save or extract them. NOXIS uses the Storage Access Framework (SAF) without requesting broad storage access. Sharing a file with NOXIS shows progress while it copies the source. If the process stops, the import reports the interruption.
 
-Перетаскивание наружу Windows передаёт Проводнику обычный файловый список OLE с действием копирования. Перед передачей выбранное содержимое расшифровывается и проверяется во временной папке приложения. Если подготовка заняла дольше удержания кнопки мыши или потребовала пароль, окно сообщает о готовности; повторное перетаскивание использует подготовленный результат. После изменения контейнера этот результат сбрасывается. Для больших файлов также доступно прямое извлечение в папку.
+## Understand startup and background activity
 
-На Android вместо настольной боковой панели открывается компактный экран: шифрование, открытие, новый контейнер, скрытый носитель; для открытого контейнера — краткий список, поиск, выбор, добавление, проверка, дополнительные пароли, сохранение и извлечение. Версия и номер сборки указаны внизу. Телефон при подготовке 0.8.6 отсутствует: проверка на физическом устройстве и установка этой версии отложены; готовый APK проверяется сборкой и содержимым пакета.
+The engine takes longer to start the first time. Repeat requests reuse the running engine. On Windows, starting it at sign-in also reduces the wait when you first open a file. The NOXIS6 format and support for older containers are unchanged.
 
+### Windows
 
-Версия 0.8.7: исправлен перенос файлов и папок в открытый контейнер Windows. WebView2 получает реальные File-объекты, затем выбранные данные сразу шифруются и добавляются без повторного выбора. Проверяется настоящий WebView2, а не только браузерная копия интерфейса.
+**Quick start in the background** (`Быстрый запуск в фоне`) is on by default during initial setup and is available in general settings. It registers a single per-user startup entry, `Run/NOXIS Quick`. This starts the handler and engine without opening a window. Turning the option off removes the entry and leaves running tasks alone. The main app reuses the engine on subsequent launches.
 
-Убраны искусственные ограничения на число исходных файлов, записей контейнера, дополнительных паролей и файлов в экспортируемом списке. Прежний фиксированный предел индекса 32 МиБ заменён проверкой доступной памяти. При больших наборах интерфейс показывает страницы, все элементы доступны. Требования к безопасным именам, целостности и свободному месту сохраняются; объём обработки зависит от ресурсов устройства.
+The main app and file window run in the application's own executable with the WebView2 Evergreen runtime. If the runtime is missing, NOXIS displays installation instructions and keeps internal pages out of external browsers.
 
-Сжатие и шифрование независимых блоков выполняются общим пулом на доступных ядрах. Очередь ограничена расходом памяти, записывает блоки в исходном порядке и не меняет формат NOXIS6. Проверка и извлечение крупных файлов также используют параллельную обработку. Каждая пара ключ/nonce остаётся уникальной; повреждение или ошибка рабочего потока не заменяет исходный контейнер. В Android убрано медленное преобразование нативного буфера через список Python. Установка дополнительных паролей повторно использует уже вычисленные ключи в пределах одной операции.
+### Android
 
-Панель прогресса показывает этап, объём, число файлов, скорость, оценку времени и доступные потоки. Во время длительной операции доступна необязательная мини-игра «Криптопоток» (мышь, стрелки, палец); её можно свернуть, обработка продолжается. Android «Поделиться» публикует прогресс ещё во время копирования источника. После обрыва процесса импорт сообщает об остановке. Текст проводника, основных страниц и мобильных действий увеличен; подписи сделали контрастнее.
+Android routes `SEND` and `VIEW` to `NoxisQuickActivity`, which works independently of `PythonActivity`. It reuses the running service and shared cookies. If the engine is idle, the activity checks the version of the unpacked python-for-Android (p4a) resources before starting the service.
 
+Turning off background retention releases the CPU and Wi-Fi locks. The shared messaging service and tasks already in progress continue to run. Android requires a persistent notification for the foreground service.
 
-Версия 0.8.8: исходная иконка приложения сохранена. Для .noxis используется прежний знак NOXIS с дополнительным листом документа, для .noxisc — с архивом и молнией. Значки доступны в проводнике Windows и внутри файлового интерфейса. Windows-пакет содержит также NOXIS.File.ico и NOXIS.Container.ico; установка обновляет DefaultIcon соответствующих классов файлов. PNG и многоразмерные ICO сохранены отдельно от основной иконки приложения.
+## Packaging and implementation
+
+Windows context menus, the `.noxis` and `.noxisc` file associations, and `ShellNew` call `NOXIS.Quick.exe` next to the main executable. This lightweight .NET Framework 4.8 handler starts without unpacking Python, Qt, or FFmpeg. The local engine handles cryptography. The existing PIN and CSRF checks still apply. The handler passes paths through local requests in the application's private folder. Only the current user can access the channel for subsequent requests.
+
+The `/quick` file view loads its own small stylesheets and either `explorer.js` on Windows or `mobile_actions.js` on Android. Messenger and the other pages load when the user opens the full application.
+
+The Windows build uses WebView2 SDK 1.0.4314.35. Place its files and license in `build/windows/quick_vendor` as described in the [build guide](BUILD.md). The .NET and Python wrappers are independent. The `build/windows/build_quick.ps1` script builds the handler and copies its libraries alongside `NOXIS.exe`. Distribute the entire `dist` directory.
+
+## Changes by version
+
+### 0.8.6 · File browser and sign-in
+
+This release introduced the sidebar and file list on Windows and the compact file tools on Android. The Android package was checked by building and inspecting the APK. Installation and testing on a physical phone were deferred because a device was unavailable for this release.
+
+The Windows WebView2 window now handles HTTP 400 and 403 responses from the PIN form as sign-in errors. It keeps the form visible for another attempt and preserves the return path to the browser if the CSRF token expires. A regression test enters an incorrect PIN and then signs in successfully in the same native window class.
+
+Switching to Messenger preserves the selected file across a PIN prompt. Android accepts only the known `integration` return route with a request ID and optional `send=1` flag. External return URLs are blocked.
+
+### 0.8.7 · File transfers and progress
+
+- Dragging files and folders into an open Windows container now passes actual `File` objects to WebView2. NOXIS encrypts and adds them without a second file picker. Tests cover the native WebView2 window as well as the browser view.
+- The number of input files, container entries, additional passwords, and files in an export now depends on device resources. An available-memory check replaces the fixed 32 MiB index limit. The interface pages large collections. Name validation, integrity checks, and free-space checks still apply.
+- A shared worker pool compresses and encrypts independent blocks on available CPU cores. The queue stays within its memory budget and writes blocks in order. Verification and extraction of large files also run in parallel. The NOXIS6 format stays the same, and each key and nonce pair is unique. Corruption or worker errors leave the original container in place.
+- Android now handles native buffers directly without converting them through a Python list. Setting additional passwords reuses derived keys within a single operation.
+- The progress panel reports the current stage, data volume, file count, speed, estimated time remaining, and available threads. During a long operation, you can play **Crypto Stream** (`Криптопоток`) with a mouse, arrow keys, or touch. Minimizing the game leaves processing running.
+- The file browser, main pages, and mobile actions use larger text and higher-contrast labels.
+
+### 0.8.8 · File icons
+
+The main application icon stays the same. The `.noxis` icon adds a document to the NOXIS mark. The `.noxisc` icon adds a zipped archive. Both appear in File Explorer and the NOXIS file browser.
+
+The Windows package includes `NOXIS.File.ico` and `NOXIS.Container.ico`. Setup updates the `DefaultIcon` entries for the associated file classes. PNG assets and multi-resolution ICO files stay separate from the main application icon.
